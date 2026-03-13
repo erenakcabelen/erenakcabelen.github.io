@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toprağımız Yanıyor | Türkiye İklim Farkındalık Platformu</title>
+<meta name="description" content="Türkiye'de iklim krizi ve doğal alanların tahribatı hakkında bilimsel, anlaşılır ve harekete geçirici bilgiler. 12. sınıf öğrencileri Eren Can Akcabelen ve Ahmet Eymen Ersoy projesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --leaf: #6aab7e;
+    --mint: #a8d5b5;
+    --sky: #1e4a6e;
+    --cream: #f5f0e8;
+    --warm: #faf7f2;
+    --charcoal: #1c1c1c;
+    --ink: #2c2c2c;
+    --mist: #e8f0ec;
+    --accent: #d4511e;
+    --gold: #c9963a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth; /* Native smooth scrolling */
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(26, 58, 42, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--mint);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--mint);
+    background: rgba(106, 171, 126, 0.15);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--mint);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+    background: linear-gradient(135deg, var(--forest) 0%, #0d2618 40%, var(--sky) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--mint);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(168, 213, 181, 0.3);
+    border-radius: 50px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .highlight { color: var(--leaf); }
+  .hero-title .burn { color: var(--accent); }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  .btn-primary {
+    background: var(--leaf);
+    color: var(--forest);
+    padding: 0.85rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover {
+    background: var(--mint);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    max-width: 720px;
+    margin: 4rem auto 0;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--leaf);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 5rem 2rem; }
+  .alt-section { padding: 5rem 2rem; background: var(--mist); }
+  .section-inner { max-width: 880px; margin: 0 auto; }
+  
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--moss);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .divider {
+    width: 60px; height: 4px;
+    background: var(--leaf);
+    border-radius: 2px;
+    margin: 1rem 0 2.5rem;
+  }
+  .body-text {
+    font-size: 1.05rem;
+    color: #3a4a3e;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(106,171,126,0.1);
+  }
+  .card-icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+  .card-text { font-size: 0.95rem; color: #556059; line-height: 1.6; }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--moss) 100%);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    color: var(--white);
+    margin: 3rem 0;
+  }
+  .highlight-box .hb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .highlight-box .hb-text { font-size: 0.95rem; opacity: 0.85; }
+
+  /* ─── ACCORDION ─── */
+  .accordion { margin: 2rem 0; }
+  .acc-item {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .acc-header {
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--forest);
+    display: flex;
+    justify-content: space-between;
+  }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .acc-item.open .acc-body { max-height: 500px; }
+  .acc-content { padding: 0 1.5rem 1.5rem; color: #4a5a50; font-size: 0.95rem; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed; top: 64px; left: 0;
+    height: 3px; background: var(--leaf);
+    z-index: 999; width: 0%;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.6);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--mint);
+    margin-bottom: 1rem;
+  }
+  .footer-text { font-size: 0.85rem; max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--forest);
+      flex-direction: column; padding: 1rem;
+    }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .section, .alt-section { padding: 4rem 1.2rem; }
+  }
+
+  /* ─── ANIMATION ─── */
+  .anim-in { opacity: 0; transform: translateY(20px); transition: 0.6s ease; }
+  .anim-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="nav-logo"><a href="#hero" style="color:inherit; text-decoration:none">Toprağımız<span>.</span></a></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#kriz" onclick="toggleMenu()">Krizin Boyutu</a></li>
+    <li><a href="#ornekler" onclick="toggleMenu()">Türkiye Gerçeği</a></li>
+    <li><a href="#cozumler" onclick="toggleMenu()">Ne Yapabiliriz?</a></li>
+    <li><a href="#hakkinda" onclick="toggleMenu()">Hakkında</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<header id="hero" class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">🌍 Türkiye İklim Farkındalık Platformu</span>
+    <h1 class="hero-title"><span class="highlight">Toprağımız</span><br><span class="burn">Yanıyor</span></h1>
+    <p class="hero-sub">Türkiye'deki iklim krizi sessizce büyüyor. Ormanlarımız yok oluyor, sularımız azalıyor, gelecek tehlikede. Bilgi zaten orada, şimdi anlama ve harekete geçme zamanı.</p>
+    <a href="#kriz" class="btn-primary">Gerçekleri İncele ↓</a>
+    
+    <div class="hero-stats anim-in">
+      <div class="stat-card">
+        <span class="stat-num">100+</span>
+        <span class="stat-label">Yıllık ortalama yanan orman (km²)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">%50</span>
+        <span class="stat-label">Son 50 yılda kuruyan sulak alan oranı</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">+1.7°C</span>
+        <span class="stat-label">Türkiye'de son yüzyılda sıcaklık artışı</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="kriz" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Tehlikenin Anatomisi</div>
+    <h2 class="section-title">Bu Konu Seni Doğrudan Etkiliyor</h2>
+    <div class="divider"></div>
+    <p class="body-text">İklim değişikliği uzak kutupların değil, doğrudan Türkiye'nin ve senin günlük hayatının sorunudur. Akdeniz havzası, küresel ısınmadan en şiddetli etkilenen "sıcak noktalardan" biri olarak kabul ediliyor.</p>
+    
+    <div class="card-grid">
+      <div class="card anim-in">
+        <span class="card-icon">💧</span>
+        <h3 class="card-title">Su Kıtlığı</h3>
+        <p class="card-text">TÜİK verilerine göre Türkiye'de kişi başına düşen kullanılabilir su miktarı 1.313 m³'tür. Bu rakam, ülkenin hidrolojik olarak "su stresi çeken" ülkeler statüsünde olduğunu net biçimde kanıtlar.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="card-icon">🌲</span>
+        <h3 class="card-title">Orman ve Habitat Kaybı</h3>
+        <p class="card-text">Yangınlar, madencilik ve kentsel yayılma orman ekosistemlerini parçalıyor. Yok olan her orman, karbon emme kapasitesinin kalıcı olarak silinmesi demektir.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="card-icon">🌾</span>
+        <h3 class="card-title">Ekonomi ve Gıda</h3>
+        <p class="card-text">Düzensiz yağışlar tarım rekoltesini vuruyor. İklim krizi raftaki ürünün fiyatını, enflasyonu ve temel gıda güvenliğini doğrudan belirleyen ana faktördür.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ornekler" class="alt-section">
+  <div class="section-inner">
+    <div class="section-tag">Yakın Geçmiş</div>
+    <h2 class="section-title">Türkiye'den Acı Gerçekler</h2>
+    <div class="divider"></div>
+    <p class="body-text">İklim projeksiyonları gelecek kurgusu değil, bizzat yaşadığımız yakın tarih analizidir. Şiddeti ve sıklığı artan bu olaylar istatistiksel bir örüntünün kanıtıdır.</p>
+    
+    <div class="accordion anim-in">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">🔥 2021 Orman Yangınları <span>▼</span></div>
+        <div class="acc-body"><div class="acc-content">Cumhuriyet tarihinin en büyük yangın sezonu. Güney sahillerinde aynı anda yüzlerce nokta alev aldı. Sadece birkaç haftada yaklaşık 182.000 hektar (1.820 km²) orman kül oldu, devasa bir ekolojik yıkım yaşandı.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">🌊 Marmara Denizi Müsilajı <span>▼</span></div>
+        <div class="acc-body"><div class="acc-content">Deniz suyunun ısınması ve ağır endüstriyel kirlilik birleşti. Sadece yüzeyde değil, deniz tabanında da birikerek oksijeni kesti. Resmi raporlara göre o dönem denizden 11.000 m³'ün üzerinde müsilaj bertaraf edildi.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">🏜️ Burdur ve Tuz Gölü'nün Kuruması <span>▼</span></div>
+        <div class="acc-body"><div class="acc-content">Aşırı tarımsal sulama ve azalan yağışlar nedeniyle Türkiye'nin önemli sulak alanları haritadan silinme noktasına geldi. Bu sadece suyun değil, oraya bağımlı tüm biyolojik döngünün yok oluşudur.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cozumler" class="section">
+  <div class="section-inner">
+    <div class="section-tag">Aksiyon Zamanı</div>
+    <h2 class="section-title">Ne Yapabiliriz?</h2>
+    <div class="divider"></div>
+    <p class="body-text">Bireysel eylemler tek başına dünyayı kurtarmaz; ancak toplumsal dönüşümün ve politika değişiminin mecburi ilk adımıdır. Şikayet etmek yerine etki yarat.</p>
+
+    <div class="card-grid">
+      <div class="card anim-in">
+        <h3 class="card-title">1. Tüketimini Rasyonalize Et</h3>
+        <p class="card-text">İhtiyacın olmayanı alma. Tek kullanımlık plastiği reddet. Hayvansal ürün tüketimini azaltmak, karbon ayak izini küçültmenin matematiksel olarak en hızlı yollarından biridir.</p>
+      </div>
+      <div class="card anim-in">
+        <h3 class="card-title">2. Bilinçli Su Kullanımı</h3>
+        <p class="card-text">Su stresi çeken bir ülkede su israfı bir hata değil, sabotajdır. Bireysel su kullanımını minimumda tut, gri su (geri kazanım) sistemlerini talep et.</p>
+      </div>
+      <div class="card anim-in">
+        <h3 class="card-title">3. Sessiz Kalma</h3>
+        <p class="card-text">Bilgi yaymak eylemdir. Politikacılardan, markalardan ve yerel yönetimlerden ekolojik rasyonalite talep et. Yeşil enerji dönüşümünü destekle.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box anim-in">
+      <div class="hb-title">Bireysel sorumluluk, sistemsel değişimin bahanesi olamaz.</div>
+      <p class="hb-text">Karbon emisyonlarının büyük çoğunluğu endüstriyel kaynaklıdır. Bireysel karbon ayak izini küçültürken asıl odaklanman gereken, karar vericiler üzerinde kolektif bir çevre baskısı kurmaktır.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hakkinda" class="alt-section">
+  <div class="section-inner" style="text-align: center;">
+    <div class="section-tag">Proje Künyesi</div>
+    <h2 class="section-title">Hakkında & Kaynaklar</h2>
+    <div class="divider" style="margin: 1rem auto 2.5rem;"></div>
+    <p class="body-text" style="max-width: 700px; margin: 0 auto 2rem;">
+      <strong>Toprağımız Yanıyor</strong>, Türkiye'de iklim krizine dair veri odaklı farkındalık yaratmak amacıyla 12. sınıf öğrencileri <strong>Eren Can Akcabelen</strong> ve <strong>Ahmet Eymen Ersoy</strong> tarafından 2026 yılında hayata geçirilmiş bağımsız, kâr amacı gütmeyen bir eğitim inisiyatifidir.
+    </p>
+    <p class="body-text" style="max-width: 700px; margin: 0 auto;">
+      Platformdaki veriler ve projeksiyonlar; <strong>IPCC</strong> (Hükümetlerarası İklim Değişikliği Paneli), <strong>NASA Climate</strong>, <strong>WWF Türkiye</strong> ve <strong>TÜİK/ÇŞİB</strong> gibi resmi otorite raporlarından derlenerek analitik bir düzleme oturtulmuştur.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Toprağımız<span>.</span></div>
+  <p class="footer-text">Eren Can Akcabelen ve Ahmet Eymen Ersoy (2026) tarafından kurulan bağımsız bir iklim farkındalık projesidir. Bilgiyi paylaş. Farkındalığı yay.</p>
+</footer>
+
+<script>
+  // ─── MOBILE MENU TOGGLE ───
+  function toggleMenu() {
+    const nav = document.getElementById('navLinks');
+    nav.classList.toggle('open');
+  }
+
+  // ─── ACCORDION LOGIC ───
+  function toggleAcc(header) {
+    const item = header.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ─── GLOBAL SCROLL PROGRESS ───
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  // ─── INTERSECTION OBSERVER FOR FADE-IN ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.anim-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
